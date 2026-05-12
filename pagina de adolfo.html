@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>magedonas - la mejor comida</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        header {
+            background-color: #d32f2f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        nav {
+            background-color: #b71c1c;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x400');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .menu-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .menu-item h3 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #d32f2f;
+            margin: 10px 0;
+        }
+        .btn {
+            background-color: #d32f2f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+        .menu-item img {
+            width: 100%;
+            border-radius: 8px 8px 0 0;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .cart {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .cart h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+        .cart p {
+            margin: 5px 0;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍔 magedonas</h1>
+        <p>La mejor comida!1!!</p>
+    </header>
+    
+    <nav>
+        <a href="#menu">Menu</a>
+        <a href="#about">acerca de </a>
+        <a href="#contact">Contacto</a>
+    </nav>
+
+    <div class="hero">
+        <h2>Tus Comidas Favoritas, Listas en Minutos</h2>
+        <button class="btn">Pedir Ahora</button>
+    </div>
+
+    <section id="menu" class="menu">
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="hamburguesa big nigga">
+            <h3>big nigga</h3>
+            <p>Un gran sándwich con carne de res jugosa y queso con tu salsa de leccion</p>
+            <div class="price">$8.99</div>
+            <button class="btn" onclick="addToCart('big nigga', 8.99)">agregar al carrito</button>
+        </div>
+        <div class="menu-item">
+            <img src="https://th.bing.com/th/id/OIP.aFD6Nz-IXxIv-9p_chwtqQHaLB?w=146&h=217&c=7&r=0&o=7&pid=1.7&rm=3" alt="papas fritas de oguri">
+            <h3>papas fritas de oguri</h3>
+            <p>papas dradas con arto queso</p>
+            <div class="price">$3.99</div>
+            <button class="btn" onclick="addToCart('papas fritas de oguri', 3.99)">agregar al carrito</button>
+        </div>
+        <div class="menu-item">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.E_fqLIkFXNguqDz8IwEdLAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="BIG NIGGA XL">
+            <h3>BIG NIGGA XL</h3>
+            <p>como la big nigga base pero con 3 carnes en los panes con queso extra y tocino</p>
+            <div class="price">$12.99</div>
+            <button class="btn" onclick="addToCart('BIG NIGGA XL', 12.99)">agregar al carrito</button>
+        </div>
+        <div class="menu-item">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.nnBUGcAHTOwnhlpLFVN9fgHaEK?w=960&h=540&rs=1&pid=ImgDetMain&o=7&rm=3" alt="batido de leches">
+            <h3>batido de leches</h3>
+            <p> vanilla, chocolate, o la stratosfera</p>
+            <div class="price">$4.99</div>
+            <button class="btn" onclick="addToCart('batido de leches', 4.99)">agregar al carrito</button>
+        </div>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80" alt="un fracmento de nustro universo">
+            <h3>un fracmento de nustro universo</h3>
+            <p>un fracmento extraño de algun lugar,delcioso bajo tu propio riesgo</p>
+            <div class="price">$999</div>
+            <button class="btn" onclick="addToCart('un fracmento de nustro universo', 999)">agregar al carrito </button>
+        </div>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1512058564366-c9e3f28c3b14?auto=format&fit=crop&w=800&q=80" alt="pie de manzana">
+            <h3>pie de manzana</h3>
+            <p>Delicioso pastel de manzana con corteza crujiente</p>
+            <div class="price">$5.99</div>
+            <button class="btn" onclick="addToCart('pie de manzana', 5.99)">agregar al carrito</button>
+        </div>
+    </section>
+
+    <section id="offers" class="menu">
+        <h2 style="grid-column: 1 / -1; text-align: center; color: #d32f2f; margin-bottom: 20px;">Ofertas Especiales</h2>
+        <div class="menu-item">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.NsXmuvxlom5lLflek4Q4gwAAAA?pid=ImgDet&w=193&h=197&c=7&o=7&rm=3" alt="combo burger y papas">
+            <h3>Combo Burger + Papas</h3>
+            <p>Hamburguesa big nigga con papas fritas de oguri a precio especial.</p>
+            <div class="price">$10.99</div>
+            <button class="btn" onclick="addToCart('Combo Burger + Papas', 10.99)">agregar al carrito</button>
+        </div>
+        <div class="menu-item">
+            <img src="https://th.bing.com/th/id/OIP.tuQ2GomagjXNJUp60imNcwHaHv?w=193&h=202&c=7&r=0&o=7&pid=1.7&rm=3" alt="batido gratis">
+            <h3>Batido Gratis</h3>
+            <p>Obtén un batido de leches gratis con cualquier pedido superior a $15.</p>
+            <div class="price">$0.00</div>
+            <button class="btn" onclick="addToCart('Batido Gratis', 0.00)">agregar al carrito</button>
+        </div>
+        <div class="menu-item">
+            <img src="https://th.bing.com/th/id/OIP.tuQ2GomagjXNJUp60imNcwHaHv?w=193&h=202&c=7&r=0&o=7&pid=1.7&rm=3" alt="postre gratis">
+            <h3>Postre Gratis</h3>
+            <p>Postre de temporada gratis al ordenar cualquier combo XL.</p>
+            <div class="price">$0.00</div>
+            <button class="btn" onclick="addToCart('Postre Gratis', 0.00)">agregar al carrito</button>
+        </div>
+    </section>
+
+    <section id="cart" class="cart">
+        <h2>Carrito</h2>
+        <div id="cart-items"></div>
+        <div id="cart-total"></div>
+        <button class="btn" onclick="clearCart()">Vaciar Carrito</button>
+    </section>
+
+    <footer>
+        <p>&copy; 9046 BIG NIGGA BURGERS. derechos reservados.</p>
+        <p>Phone: (99¿) 3453-2213·6122 | Email: info@BIGNIGGABURGERS.com</p>
+    </footer>
+    <script>
+        let cart = [];
+        function addToCart(name, price) {
+            cart.push({name: name, price: price});
+            displayCart();
+        }
+        function displayCart() {
+            const itemsDiv = document.getElementById('cart-items');
+            itemsDiv.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                itemsDiv.innerHTML += `<p>${item.name} - $${item.price.toFixed(2)}</p>`;
+                total += item.price;
+            });
+            document.getElementById('cart-total').innerHTML = `<p>Total: $${total.toFixed(2)}</p>`;
+        }
+        function clearCart() {
+            cart = [];
+            displayCart();
+        }
+    </script>
+    <script src="estructura de big nigga.js"></script>
+    <script src="arbys.css"></script>
+</body>
+</html>
